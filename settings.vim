@@ -1,0 +1,57 @@
+" settings.vim  —  how Vim looks and behaves
+" Only options live here: no key mappings, no plugins.
+
+" --- Basics -------------------------------------------------------------
+syntax on                       " colour code files
+filetype plugin indent on       " detect file types (sh, yaml, conf...) and
+                                "   use the right indent rules for each
+set encoding=utf-8
+set hidden                      " switch files without saving first
+set backspace=indent,eol,start  " backspace works like you'd expect
+set history=1000                " remember more : commands
+
+" --- What you see -------------------------------------------------------
+set number relativenumber       " line numbers, relative to the cursor
+set cursorline                  " highlight the line you're on
+set scrolloff=5                 " keep 5 lines visible above/below cursor
+set laststatus=2                " always show the status bar
+set showcmd                     " show keys as you type them (e.g. d2w)
+set wildmenu                    " menu when tab-completing : commands
+set wildmode=longest:full,full
+set linebreak                   " wrap long lines at words, not mid-word
+
+" --- Searching ----------------------------------------------------------
+set incsearch                   " jump to matches while typing
+set hlsearch                    " highlight all matches
+set ignorecase smartcase        " case-insensitive, unless you type a capital
+
+" --- Indenting ----------------------------------------------------------
+set expandtab                   " Tab key inserts spaces
+set shiftwidth=4 tabstop=4 softtabstop=4
+set autoindent                  " new line keeps the indent of the last
+
+" --- Splits -------------------------------------------------------------
+set splitright splitbelow       " new splits open right / below
+
+" --- Clipboard ----------------------------------------------------------
+" Yank and paste use the system clipboard (only if this Vim supports it,
+" so this line is harmless on servers without clipboard support).
+if has('clipboard')
+  set clipboard=unnamedplus
+endif
+
+" --- Swap, backup and undo files ---------------------------------------
+" Keep Vim's helper files in one folder, so they don't litter /etc or
+" wherever you're editing. Undo history is saved too, so you can undo
+" changes even after closing and reopening a file.
+let s:state = expand('~/.local/state/vim')
+for s:d in ['swap', 'backup', 'undo']
+  if !isdirectory(s:state . '/' . s:d)
+    call mkdir(s:state . '/' . s:d, 'p', 0700)
+  endif
+endfor
+let &directory = s:state . '/swap//'
+let &backupdir = s:state . '/backup//'
+let &undodir   = s:state . '/undo//'
+set undofile
+set autoread                    " reload a file if it changed on disk
