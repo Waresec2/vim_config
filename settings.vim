@@ -5,6 +5,14 @@
 syntax on                       " colour code files
 filetype plugin indent on       " detect file types (sh, yaml, conf...) and
                                 "   use the right indent rules for each
+
+" Work out colouring from the top of the file, not from part-way down.
+" Otherwise lines after one ending in \ (like `exec swayidle -w \` in
+" the sway config) can flash red as errors while scrolling.
+augroup syntax_fromstart
+  autocmd!
+  autocmd Syntax * syntax sync fromstart
+augroup END
 set encoding=utf-8
 set hidden                      " switch files without saving first
 set backspace=indent,eol,start  " backspace works like you'd expect
