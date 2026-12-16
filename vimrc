@@ -4,6 +4,8 @@
 " in this order. 'runtime' finds each file in this folder, and quietly
 " skips it if it doesn't exist.
 
+set clipboard=unnamedplus
+
 runtime settings.vim
 runtime keymaps.vim
 runtime plugins.vim
