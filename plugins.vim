@@ -22,6 +22,7 @@ execute 'set runtimepath+=' . s:data
 " --- Plugin list --------------------------------------------------------
 call plug#begin(s:data . '/plugged')
 Plug 'preservim/nerdtree'               " file tree sidebar
+Plug 'itchyny/lightline.vim'
 call plug#end()
 
 " --- NERDTree -----------------------------------------------------------
@@ -40,6 +41,11 @@ let NERDTreeMapToggleFileLines = 'gF'   " was FL: show line counts
 " window-moving keys from keymaps.vim. Give them back.
 let NERDTreeMapJumpNextSibling = 'gj'
 let NERDTreeMapJumpPrevSibling = 'gk'
+
+" LightLine config
+set laststatus=2        " always show the status line
+set noshowmode          " lightline shows the mode, so hide Vim's own -- INSERT --
+let g:lightline = { 'colorscheme': 'wombat' }
 
 " --- Automatic actions --------------------------------------------------
 " (The augroup stops Space r from adding these again on every reload.)
