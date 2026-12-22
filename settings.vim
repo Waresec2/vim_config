@@ -18,6 +18,22 @@ set hidden                      " switch files without saving first
 set backspace=indent,eol,start  " backspace works like you'd expect
 set history=1000                " remember more : commands
 
+" --- Colours ------------------------------------------------------------
+" racehud lives in colors/racehud.vim. Not on the Linux console (TERM=linux),
+" which can't show true colour or wavy underlines.
+if has('termguicolors') && $TERM !=# 'linux'
+  set termguicolors
+  " Alacritty fixes: Vim reads the wrong undercurl code from terminfo, and
+  " drops the underline colour after asking the terminal what it is.
+  let &t_Cs = "\e[4:3m"
+  let &t_Ce = "\e[4:0m"
+  augroup racehud_term
+    autocmd!
+    autocmd TermResponse * let &t_8u = "\e[58:2::%lu:%lu:%lum"
+  augroup END
+endif
+colorscheme racehud
+
 " --- What you see -------------------------------------------------------
 set number relativenumber       " line numbers, relative to the cursor
 set cursorline                  " highlight the line you're on

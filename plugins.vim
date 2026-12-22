@@ -45,7 +45,7 @@ let NERDTreeMapJumpPrevSibling = 'gk'
 " LightLine config
 set laststatus=2        " always show the status line
 set noshowmode          " lightline shows the mode, so hide Vim's own -- INSERT --
-let g:lightline = { 'colorscheme': 'wombat' }
+let g:lightline = { 'colorscheme': 'racehud' }
 
 " --- Automatic actions --------------------------------------------------
 " (The augroup stops Space r from adding these again on every reload.)
