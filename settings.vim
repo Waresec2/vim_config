@@ -1,10 +1,9 @@
 " settings.vim  —  how Vim looks and behaves
 " Only options live here: no key mappings, no plugins.
 
-" --- Basics -------------------------------------------------------------
-syntax on                       " colour code files
-filetype plugin indent on       " detect file types (sh, yaml, conf...) and
-                                "   use the right indent rules for each
+syntax on
+filetype plugin indent on
+
 
 " Work out colouring from the top of the file, not from part-way down.
 " Otherwise lines after one ending in \ (like `exec swayidle -w \` in
@@ -79,3 +78,13 @@ let &backupdir = s:state . '/backup//'
 let &undodir   = s:state . '/undo//'
 set undofile
 set autoread                    " reload a file if it changed on disk
+
+" Become a server, so programs such as Claude Code can tell this Vim
+" to re-check its files. The name includes the process ID so every Vim
+" gets its own. The empty() check skips this when Space r reloads the config.
+if has('clientserver') && empty(v:servername)
+  try
+    call remote_startserver('VIM-' . getpid())
+  catch
+  endtry
+endif

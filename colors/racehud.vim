@@ -34,6 +34,10 @@ let s:p.chgbg   = ['#27323f',  0]   " diff: changed line
 let s:p.chgtext = ['#33465c',  0]   " diff: changed text
 let s:p.delbg   = ['#3d2a27',  0]   " diff: deleted line
 
+" markdown emphasis: the text colour blended halfway to olive / rose
+let s:p.boldtint = ['#ecd9b4',  3]
+let s:p.italtint = ['#e8c6d9',  5]
+
 " s:hi(group, fg, bg [, attributes [, underline colour]])   "NONE" = unset
 function! s:hi(group, fg, bg, ...) abort
   let l:attr = get(a:, 1, 'NONE')
@@ -140,6 +144,13 @@ call s:hi('Error',      'coral', 'NONE', 'bold,undercurl', 'coral')
 call s:hi('Todo',       'ink', 'olive', 'bold')
 
 hi! link Character String
+
+" --- Markdown emphasis ---------------------------------------------------
+" A soft tint on top of bold/italic so emphasis stands out in notes.
+" Defined here, the markdown syntax file's own 'hi def link' lines skip them.
+call s:hi('markdownBold',       'boldtint', 'NONE', 'bold')
+call s:hi('markdownItalic',     'italtint', 'NONE', 'italic')
+call s:hi('markdownBoldItalic', 'boldtint', 'NONE', 'bold,italic')
 
 delfunction s:hi
 unlet s:p
